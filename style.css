@@ -1,0 +1,13 @@
+
+
+.input-control {
+    outline: 0;
+}
+
+.input-control.success input {
+  border: 2px solid #4ade80;
+}
+
+.input-control.error input {
+  border: 2px solid #f87171;
+}

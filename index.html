@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Formulaire</title>
+  </head>
+
+  <body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-gray-900 px-4 py-8">
+    <main class="mx-auto flex min-h-screen w-full max-w-5xl items-center justify-center">
+      <section class="card w-full max-w-2xl bg-base-100 shadow-2xl">
+        <div class="card-body p-5 sm:p-8">
+          <div class="mb-6 text-center">
+            <h1 class="text-3xl font-bold text-base-content">Formulaire</h1>
+            <p class="mt-2 text-sm text-base-content/60">Remplis les informations ci-dessous pour valider ton profil.</p>
+          </div>
+
+          <form id="myForm" class="space-y-5">
+            <!-- Nom + Prénom -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="input-control">
+                <label for="name" class="mb-1 block text-sm font-medium text-base-content"> Nom </label>
+                <input type="text" id="name" name="name" placeholder="Ex: Lo" class="input input-bordered w-full" />
+                <div class="error-message mt-1 text-sm text-error error"></div>
+              </div>
+
+              <div class="input-control">
+                <label for="firstName" class="mb-1 block text-sm font-medium text-base-content"> Prénom </label>
+                <input type="text" id="firstName" name="firstName" placeholder="Ex: Mouhamed" class="input input-bordered w-full" />
+                <div class="error-message mt-1 text-sm text-error error"></div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="input-control">
+              <label for="email" class="mb-1 block text-sm font-medium text-base-content"> Email </label>
+              <input type="email" id="email" name="email" placeholder="exemple@email.com" class="input input-bordered w-full" />
+              <div class="error-message mt-1 text-sm text-error error"></div>
+            </div>
+
+            <!-- Domaine -->
+            <div class="input-control">
+              <label for="country" class="mb-1 block text-sm font-medium text-base-content"> Domaine </label>
+              <select id="country" name="country" class="select select-bordered w-full">
+                <option disabled selected value="">Choisis ton domaine</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Backend">Backend</option>
+                <option value="Design/UX">Design/UX</option>
+                <option value="Data">Data</option>
+              </select>
+              <div class="error-message mt-1 text-sm text-error error"></div>
+            </div>
+
+            <!-- Rythme -->
+            <div class="input-control rounded-2xl border border-base-300 bg-base-200/50 p-4">
+              <p class="mb-3 text-sm font-medium text-base-content">Tu es plutôt...</p>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="radio" name="workRhythm" value="morning" class="radio radio-primary" />
+                  <span class="text-sm text-base-content">☀️ Early Bird</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="radio" name="workRhythm" value="evening" class="radio radio-primary" />
+                  <span class="text-sm text-base-content">🦉 Night Owl</span>
+                </label>
+              </div>
+
+              <div id="workRhythmError" class="error-message mt-1 text-sm text-error error"></div>
+            </div>
+
+            <!-- Passions -->
+            <div class="input-control rounded-2xl border border-base-300 bg-base-200/50 p-4">
+              <p class="mb-3 text-sm font-medium text-base-content">Quelles sont tes passions ?</p>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="checkbox" name="interest" value="veille" class="checkbox checkbox-primary" />
+                  <span class="text-sm text-base-content">Veille Tech</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="checkbox" name="interest" value="gaming" class="checkbox checkbox-primary" />
+                  <span class="text-sm text-base-content">Gaming</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="checkbox" name="interest" value="sport" class="checkbox checkbox-primary" />
+                  <span class="text-sm text-base-content">Sport</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm">
+                  <input type="checkbox" name="interest" value="musique" class="checkbox checkbox-primary" />
+                  <span class="text-sm text-base-content">Musique</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-base-100 p-3 shadow-sm sm:col-span-2">
+                  <input type="checkbox" name="interest" value="lecture" class="checkbox checkbox-primary" />
+                  <span class="text-sm text-base-content">Lecture</span>
+                </label>
+              </div>
+
+              <div id="interestError" class="error-message mt-1 text-sm text-error error"></div>
+            </div>
+
+            <!-- Présentation -->
+            <div class="input-control">
+              <label for="presentation" class="mb-2 block text-sm font-medium text-base-content">
+                Raconte-nous une anecdote drôle ou ton ambition ultime dans la tech.
+              </label>
+
+              <div class="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-xs text-base-content/60"> Minimum 25, maximum 255 caractères </span>
+                <span id="presentationCount" class="text-xs font-medium text-base-content/60"> 255 restants </span>
+              </div>
+
+              <textarea
+                id="presentation"
+                name="presentation"
+                rows="5"
+                maxlength="255"
+                placeholder="Écris ta réponse ici..."
+                class="textarea textarea-bordered w-full resize-none"
+              ></textarea>
+
+              <div id="presentationError" class="error-message mt-1 text-sm text-error error"></div>
+            </div>
+
+            <!-- Button -->
+            <button type="submit" class="btn btn-primary w-full text-base">Envoyer</button>
+          </form>
+        </div>
+      </section> 
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
