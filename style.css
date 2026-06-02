@@ -1,7 +1,5 @@
-
-
 .input-control {
-    outline: 0;
+  outline: 0;
 }
 
 .input-control.success input {
@@ -10,4 +8,22 @@
 
 .input-control.error input {
   border: 2px solid #f87171;
+}
+
+.input-control.error select {
+  border: 2px solid #f87171;
+}
+.input-control.success select {
+  border: 2px solid #4ade80;
+}
+
+.input-control.error input[type="checkbox"] {
+  border: 2px solid #f87171;
+}
+
+.input-control.error textarea {
+  border: 2px solid #f87171;
+}
+.input-control.success textarea {
+  border: 2px solid #4ade80;
 }

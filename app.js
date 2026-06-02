@@ -4,7 +4,6 @@ const firstName = document.getElementById("firstName");
 const email = document.getElementById("email");
 const country = document.getElementById("country");
 const presentation = document.getElementById("presentation");
-const workRhythmChecked = document.querySelector('input[name="workRhythm"]:checked');
 const presentationCount = document.getElementById("presentationCount");
 const maxChars = 255;
 
@@ -41,6 +40,9 @@ const validateInputs = () => {
   const countryValue = country.value.trim();
   const presentationValue = presentation.value.trim();
 
+  const workRhythmChecked = document.querySelector('input[name="workRhythm"]:checked');
+  const interestChecked = document.querySelectorAll('input[name="interest"]:checked');
+
   if (nameValue === "" || nameValue == null || nameValue.length < 3) {
     setError(name, "Le nom ne doit pas être vide et doit contenir au moins 3 caractères");
   } else {
@@ -68,6 +70,12 @@ const validateInputs = () => {
     setError(document.getElementById("workRhythmError"), "Le rythme de travail ne doit pas être vide");
   } else {
     setSuccess(document.getElementById("workRhythmError"));
+  }
+
+  if (interestChecked.length < 2) {
+    setError(document.getElementById("interestError"), "Au moins deux passions doivent être sélectionnées");
+  } else {
+    setSuccess(document.getElementById("interestError"));
   }
 
   if (presentationValue === "" || presentationValue == null || presentationValue.length < 25 || presentationValue.length > 255) {
