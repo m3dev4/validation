@@ -34,8 +34,16 @@ const setSuccess = (element) => {
 
 // Fonction regex qui nous permettra de definir comment le model email doit se ressembler
 const isEmailValid = (email) => {
-  const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  return re.test(String(email).toLowerCase());
+  const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z]+(-?[a-zA-Z]+)*\.[a-zA-Z]{2,}$/;
+  const value = String(email).toLowerCase();
+
+  if (!re.test(value)) return;
+
+  const domain = value.split("@")[1];
+
+  const allowedDomain = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "simplon.co", "simplon.sn"];
+
+  return allowedDomain.includes(domain);
 };
 
 // fonction du validation
@@ -98,4 +106,49 @@ form.addEventListener("submit", (e) => {
 presentation.addEventListener("input", () => {
   const remainingChar = maxChar - presentation.value.length;
   presentationCount.textContent = `${remainingChar} caractères restants`;
+});
+
+name.addEventListener("blur", () => {
+  const nameValue = name.value.trim();
+  if (nameValue === "" || nameValue == null || nameValue < 3) {
+    setError(name, "Le nom ne doit pas être vide et devait doit contenir au moins 3 caractéres");
+  } else {
+    setSuccess(name);
+  }
+});
+
+firstName.addEventListener("blur", () => {
+  const firstNameValue = firstName.value.trim();
+  if (firstNameValue === "" || firstNameValue == null || firstNameValue < 3) {
+    setError(firstName, "Le prénom ne doit pas être vide et devait doit contenir au moins 3 caractéres");
+  } else {
+    setSuccess(firstName);
+  }
+});
+
+email.addEventListener("blur", () => {
+  const emailValue = email.value.trim();
+  if (emailValue === "" || emailValue == null) {
+    setError(email, "L'email ne doit pas être vide et doit respecter cette format: test@.exemple.com");
+  } else if (!isEmailValid(emailValue)) {
+    setError(email, "Assure toi que l'email est valide: gmail.com, icloud.com, simplon.sn");
+  } else {
+    setSuccess(email);
+  }
+});
+domaine.addEventListener("blur", () => {
+  const domaineValue = domaine.value.trim();
+  if (domaineValue === "" || domaineValue == null) {
+    setError(domaine, "Veuillez choisir un domaine");
+  } else {
+    setSuccess(domaine);
+  }
+});
+presentation.addEventListener("blur", () => {
+  const presentationValue = presentation.value.trim();
+  if (presentation < 23 || presentationValue != null || presentationValue != "") {
+    setError(presentation, "La presentation ne doit pas être vide et devait doit contenir au moins 23 caractéres");
+  } else {
+    setSuccess(presentation);
+  }
 });
