@@ -21,11 +21,25 @@
   border: 2px solid #f87171;
 }
 
+.input-control.error input[type="radio"] {
+  border: 2px solid #f87171;
+}
+
 .input-control.error textarea {
   border: 2px solid #f87171;
 }
 .input-control.success textarea {
   border: 2px solid #4ade80;
+}
+
+/* Bordure verte sur le bloc entier quand success */
+.input-control.success.rounded-2xl {
+  border-color: #4ade80;
+}
+
+/* Bordure rouge sur le bloc entier quand error */
+.input-control.error.rounded-2xl {
+  border-color: #f87171;
 }
 
 .bg-custom {
@@ -34,4 +48,26 @@
     linear-gradient(to right, rgba(75, 85, 99, 0.4) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(75, 85, 99, 0.4) 1px, transparent 1px);
   background-size: "40px 40px";
+}
+
+/* Animations pour le modal de succès */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
